@@ -1,0 +1,36 @@
+data:
+  num_samples: 10000
+  failure_ratio: 0.05
+  seq_length: 50
+  features:
+    - temperature
+    - vibration
+    - pressure
+    - rpm
+    - current
+    - voltage
+
+features:
+  rolling_windows: [5, 10, 20]
+  lags: [1, 5, 10]
+
+models:
+  anomaly_detector:
+    contamination: 0.05
+    n_estimators: 100
+  failure_predictor:
+    n_estimators: 100
+    max_depth: 5
+    learning_rate: 0.1
+    random_state: 42
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  title: "Predictive Maintenance API"
+  version: "1.0.0"
+
+thresholds:
+  anomaly_score: 0.65
+  failure_probability_warning: 0.5
+  failure_probability_critical: 0.8
